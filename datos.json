@@ -3,6 +3,6 @@
   { "sitio": "Wells Félix",   "numero": "19063", "decimos": "5", "depositario": "Ramón",   "comprado": true,  "comprobado": false },
   { "sitio": "Cipressi",      "numero": "26206", "decimos": "5", "depositario": "Berna",   "comprado": true,  "comprobado": false },
   { "sitio": "Pradal",        "numero": "",      "decimos": "",  "depositario": "",        "comprado": false, "comprobado": false },
-  { "sitio": "Madruga",       "numero": "",      "decimos": "5", "depositario": "Nacho", "comprado": true,  "comprobado": false },
+  { "sitio": "Madruga",       "numero": "51728", "decimos": "5", "depositario": "Nacho", "comprado": true,  "comprobado": false },
   { "sitio": "Maldito Parné", "numero": "51728", "decimos": "5", "depositario": "",        "comprado": false, "comprobado": false }
 ]
