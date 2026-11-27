@@ -2,7 +2,7 @@
   { "sitio": "Wells Cantina", "numero": "87817", "decimos": "5", "depositario": "Joshep",  "comprado": true,  "comprobado": false },
   { "sitio": "Wells Félix",   "numero": "19063", "decimos": "5", "depositario": "Ramón",   "comprado": true,  "comprobado": false },
   { "sitio": "Cipressi",      "numero": "26206", "decimos": "5", "depositario": "Berna",   "comprado": true,  "comprobado": false },
-  { "sitio": "Pradal",        "numero": "",      "decimos": "",  "depositario": "",        "comprado": false, "comprobado": false },
+  { "sitio": "Pradal",        "numero": "52234", "decimos": "5", "depositario": "Richi",   "comprado": true, "comprobado": false },
   { "sitio": "Madruga",       "numero": "51728", "decimos": "5", "depositario": "Nacho", "comprado": true,  "comprobado": false },
   { "sitio": "Maldito Parné", "numero": "51728", "decimos": "5", "depositario": "",        "comprado": false, "comprobado": false }
 ]
