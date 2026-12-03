@@ -76,6 +76,7 @@
   .recoge .quien { font-size: 1.15rem; font-weight: 700; }
   .recoge .flecha { color: var(--oro); font-size: 1.2rem; line-height: 1.4; }
   .recoge .donde { color: var(--rojo); font-weight: 600; }
+  .recoge .tachado { color: var(--suave); text-decoration: line-through; text-decoration-thickness: 2px; font-size: .9rem; }
   .recoge .estado { margin-top: 6px; font-size: .85rem; color: var(--suave); }
   .recoge .estado.ok { color: var(--ok); font-weight: 600; }
   .parejas { margin-top: 26px; }
@@ -169,7 +170,7 @@
 
   // ---- Quién va a recoger los billetes de cada sitio ----
   const RECOGIDA = [
-    ["Richi", "Maldito Parné"],
+    ["Guille", "Entreislas", "Maldito Parné"],   // 3.º valor = sitio anterior, sale tachado
     ["Berna", "Cipressi"],
     ["Edu", "Pradal"],
     ["Jose Carlos", "Wells Cantina"],
@@ -248,13 +249,13 @@
   }
 
   function pintarRecogida() {
-    document.getElementById("recogida").innerHTML = RECOGIDA.map(([quien, donde]) => {
+    document.getElementById("recogida").innerHTML = RECOGIDA.map(([quien, donde, antes]) => {
       const r = datos.find(x => x.sitio === donde) || {};
       const estado = r.comprado
         ? `<div class="estado ok">✔ Recogido${r.numero ? " · " + esc(r.numero) : ""}</div>`
         : `<div class="estado">Pendiente</div>`;
       return `<div class="recoge"><div class="quien">${esc(quien)}</div>
-        <div class="flecha">⬇</div><div class="donde">${esc(donde)}</div>${estado}</div>`;
+        <div class="flecha">⬇</div>${antes ? `<div class="tachado">${esc(antes)}</div>` : ""}<div class="donde">${esc(donde)}</div>${estado}</div>`;
     }).join("");
   }
 
