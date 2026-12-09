@@ -79,7 +79,29 @@
   .recoge .tachado { color: var(--suave); text-decoration: line-through; text-decoration-thickness: 2px; font-size: .9rem; }
   .recoge .estado { margin-top: 6px; font-size: .85rem; color: var(--suave); }
   .recoge .estado.ok { color: var(--ok); font-weight: 600; }
+  .recoge .ast { color: var(--oro); font-weight: 700; margin-left: 1px; }
+  .recoge .nota-ast {
+    margin-top: 8px; padding-top: 6px; border-top: 1px dotted var(--oro);
+    font-size: .8rem; color: var(--suave); font-style: italic;
+  }
   .parejas { margin-top: 26px; }
+  .deudas { margin-top: 26px; }
+  .deudas h2 { margin: 0 0 12px; font-size: 1.2rem; color: var(--rojo); }
+  .lista-deudas { display: flex; flex-wrap: wrap; gap: 10px; }
+  .deudor {
+    flex: 1 1 200px; background: var(--tarjeta); border: 1px solid var(--linea);
+    border-top: 5px solid var(--rojo); border-radius: 10px; padding: 12px 14px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.06);
+  }
+  .deudor .quien { font-weight: 700; font-size: 1.05rem; margin-bottom: 6px; }
+  .deudor .quien span { color: var(--suave); font-weight: 400; font-size: .85rem; }
+  .deudor ul { list-style: none; margin: 0; padding: 0; }
+  .deudor li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0;
+    border-bottom: 1px dashed var(--linea); }
+  .deudor li:last-child { border-bottom: none; }
+  .deudor .euros { font-weight: 700; color: var(--rojo); white-space: nowrap; }
+  .deudor .total { margin-top: 6px; text-align: right; font-size: .9rem; color: var(--suave); }
+  .deudor .total b { color: var(--texto); }
   .parejas h2 { margin: 0 0 12px; font-size: 1.2rem; color: var(--rojo); }
   .lista-parejas { display: flex; flex-wrap: wrap; gap: 10px; }
   .pareja {
@@ -154,6 +176,11 @@
     </div>
   </section>
 
+  <section class="deudas">
+    <h2>💸 Deudas por saldar</h2>
+    <div class="lista-deudas" id="deudas"></div>
+  </section>
+
   <div class="acciones" id="acciones" hidden>
     <button id="guardar">💾 Guardar en la web</button>
     <button id="olvidar" class="sec">Olvidar token</button>
@@ -164,17 +191,30 @@
 
 <script>
   // ---- Sitios donde compramos (editar aquí para añadir o quitar) ----
-  const SITIOS = ["Wells Cantina", "Wells Félix", "Cipressi", "Pradal", "Madruga", "Entreislas"];
+  const SITIOS = ["Wells Cantina", "Wells Félix", "Cipressi", "Pradal", "Madruga", "Wells Félix II"];
   // ---- Quién guarda los décimos de cada sitio ----
-  const DEPOSITARIOS = ["Alberto", "Berna", "Joshep", "Nacho", "Ramón", "Richi", "Canario", "Fer", "Plucas"];
+  const DEPOSITARIOS = ["Alberto", "Berna", "Joshep", "Nacho", "Ramón", "Richi", "Canario", "Fer", "Plucas", "Edu", "Guille"];
 
   // ---- Quién va a recoger los billetes de cada sitio ----
   const RECOGIDA = [
-    ["Guille", "Entreislas", "Maldito Parné"],   // 3.º valor = sitio anterior, sale tachado
+    // [quién, sitio, sitio anterior tachado (opcional), nota con asterisco (opcional)]
+    ["Edu", "Wells Félix II", "", "50 € Edu · 50 € Guille"],
     ["Berna", "Cipressi"],
     ["Edu", "Pradal"],
     ["Jose Carlos", "Wells Cantina"],
     ["Nayo", "Madruga"]
+  ];
+
+  // ---- Deudas por saldar: [quién paga, a quién, euros] ----
+  const DEUDAS = [
+    ["Alberto", "Berna", 40],
+    ["Alberto", "Joshep", 20],
+    ["Pablo Lucas", "Nacho", 40],
+    ["Pablo Lucas", "Richi", 20],
+    ["Fer", "Ramón", 40],
+    ["Fer", "Richi", 20],
+    ["Edu", "Richi", 10],
+    ["Canario", "Richi", 10]
   ];
 
   // Los datos viven en datos.json dentro del repositorio. Solo quien tenga permiso
@@ -248,14 +288,29 @@
     resumen();
   }
 
+  function pintarDeudas() {
+    const porDeudor = [];
+    DEUDAS.forEach(([de, a, euros]) => {
+      let g = porDeudor.find(x => x.de === de);
+      if (!g) { g = { de, pagos: [] }; porDeudor.push(g); }
+      g.pagos.push([a, euros]);
+    });
+    document.getElementById("deudas").innerHTML = porDeudor.map(g => {
+      const total = g.pagos.reduce((s, [, e]) => s + e, 0);
+      return `<div class="deudor"><div class="quien">${esc(g.de)} <span>paga a…</span></div>
+        <ul>${g.pagos.map(([a, e]) => `<li><span>➜ ${esc(a)}</span><span class="euros">${e} €</span></li>`).join("")}</ul>
+        ${g.pagos.length > 1 ? `<div class="total">Total: <b>${total} €</b></div>` : ""}</div>`;
+    }).join("");
+  }
+
   function pintarRecogida() {
-    document.getElementById("recogida").innerHTML = RECOGIDA.map(([quien, donde, antes]) => {
+    document.getElementById("recogida").innerHTML = RECOGIDA.map(([quien, donde, antes, nota]) => {
       const r = datos.find(x => x.sitio === donde) || {};
       const estado = r.comprado
         ? `<div class="estado ok">✔ Recogido${r.numero ? " · " + esc(r.numero) : ""}</div>`
         : `<div class="estado">Pendiente</div>`;
       return `<div class="recoge"><div class="quien">${esc(quien)}</div>
-        <div class="flecha">⬇</div>${antes ? `<div class="tachado">${esc(antes)}</div>` : ""}<div class="donde">${esc(donde)}</div>${estado}</div>`;
+        <div class="flecha">⬇</div>${antes ? `<div class="tachado">${esc(antes)}</div>` : ""}<div class="donde">${esc(donde)}${nota ? '<sup class="ast">*</sup>' : ""}</div>${estado}${nota ? `<div class="nota-ast">* ${esc(nota)}</div>` : ""}</div>`;
     }).join("");
   }
 
@@ -319,6 +374,7 @@
     });
   }
 
+  pintarDeudas();
   cargar();
 </script>
 </body>
