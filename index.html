@@ -107,6 +107,24 @@
   .deudor .euros { font-weight: 700; color: var(--rojo); white-space: nowrap; }
   .deudor .total { margin-top: 6px; text-align: right; font-size: .9rem; color: var(--suave); }
   .deudor .total b { color: var(--texto); }
+  .deudor { position: relative; overflow: hidden; }
+  .deudor.pagado ul, .deudor.pagado .total { opacity: .55; }
+  .sello {
+    position: absolute; left: 50%; top: 50%; pointer-events: none;
+    transform: translate(-50%, -50%) rotate(-14deg);
+    padding: 6px 22px 4px; border: 4px double #c8102e; border-radius: 10px;
+    color: #c8102e; font: 900 clamp(1.5rem, 5vw, 2.3rem)/1 "Arial Black", Impact, system-ui, sans-serif;
+    letter-spacing: 5px; text-transform: uppercase; white-space: nowrap;
+    background: rgba(255, 255, 255, .6);
+    box-shadow: 0 6px 14px rgba(0,0,0,.25), inset 0 0 0 2px rgba(200,16,46,.25);
+    text-shadow: 1px 2px 3px rgba(0,0,0,.25);
+    animation: estampar .5s cubic-bezier(.2,1.6,.4,1) both;
+  }
+  .sello small { display: block; font-size: .32em; letter-spacing: 3px; margin-top: 3px; text-align: center; }
+  @keyframes estampar {
+    from { transform: translate(-50%, -50%) rotate(-14deg) scale(2.2); opacity: 0; }
+    to   { transform: translate(-50%, -50%) rotate(-14deg) scale(1); opacity: .92; }
+  }
   .parejas h2 { margin: 0 0 12px; font-size: 1.2rem; color: var(--rojo); }
   .lista-parejas { display: flex; flex-wrap: wrap; gap: 10px; }
   .pareja {
@@ -223,6 +241,9 @@
     ["Guille", "Joshep", 10]
   ];
 
+  // ---- Quién ya ha saldado sus deudas (les sale el sello PAGADO) ----
+  const PAGADOS = ["Alberto"];
+
   // Los datos viven en datos.json dentro del repositorio. Solo quien tenga permiso
   // de escritura en el repo (el dueño) puede cambiarlos.
   const REPO = "PedritoGrillo/loteria-navidad";
@@ -303,9 +324,11 @@
     });
     document.getElementById("deudas").innerHTML = porDeudor.map(g => {
       const total = g.pagos.reduce((s, [, e]) => s + e, 0);
-      return `<div class="deudor"><div class="quien">${esc(g.de)} <span>paga a…</span></div>
+      const pagado = PAGADOS.includes(g.de);
+      return `<div class="deudor${pagado ? " pagado" : ""}"><div class="quien">${esc(g.de)} <span>paga a…</span></div>
         <ul>${g.pagos.map(([a, e]) => `<li><span>➜ ${esc(a)}</span><span class="euros">${e} €</span></li>`).join("")}</ul>
-        ${g.pagos.length > 1 ? `<div class="total">Total: <b>${total} €</b></div>` : ""}</div>`;
+        ${g.pagos.length > 1 ? `<div class="total">Total: <b>${total} €</b></div>` : ""}
+        ${pagado ? `<div class="sello">Pagado<small>✔ saldado</small></div>` : ""}</div>`;
     }).join("");
   }
 
