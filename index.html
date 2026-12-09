@@ -88,6 +88,10 @@
   .deudas { margin-top: 26px; }
   .deudas h2 { margin: 0 0 12px; font-size: 1.2rem; color: var(--rojo); }
   .lista-deudas { display: flex; flex-direction: column; gap: 10px; }
+  .deudas .pagao {
+    display: block; width: 100%; max-width: 640px; margin: 0 auto 18px;
+    border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,.35);
+  }
   .deudas .bote {
     margin: -4px 0 14px; padding: 10px 14px; border-radius: 10px;
     background: #fff4d6; border: 1px solid var(--oro); color: var(--texto);
@@ -202,6 +206,7 @@
   <section class="deudas">
     <h2>💸 Deudas por saldar</h2>
     <div class="bote">🎟️ Jugamos <b>60 € cada uno</b> en total: <b>10 €</b> de cada número que aparece en la primera tabla.</div>
+    <img class="pagao" src="pagao.png" alt="Está to pagao">
     <div class="lista-deudas" id="deudas"></div>
   </section>
 
@@ -242,7 +247,7 @@
   ];
 
   // ---- Quién ya ha saldado sus deudas (les sale el sello PAGADO) ----
-  const PAGADOS = ["Alberto", "Edu", "Guille", "Pablo Lucas"];
+  const PAGADOS = ["Alberto", "Edu", "Guille", "Pablo Lucas", "Fer"];
 
   // Los datos viven en datos.json dentro del repositorio. Solo quien tenga permiso
   // de escritura en el repo (el dueño) puede cambiarlos.
@@ -404,7 +409,7 @@
   }
 
   // ---- Si hay una versión más nueva de la página, recarga sola (evita la caché del navegador) ----
-  const VERSION = "2026-12-09d";   // cambiar a la vez que version.txt en cada actualización
+  const VERSION = "2026-12-09e";   // cambiar a la vez que version.txt en cada actualización
   fetch("version.txt?t=" + Date.now(), { cache: "no-store" })
     .then(r => r.ok ? r.text() : "")
     .then(v => {
