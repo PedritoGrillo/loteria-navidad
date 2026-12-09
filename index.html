@@ -403,6 +403,20 @@
     });
   }
 
+  // ---- Si hay una versión más nueva de la página, recarga sola (evita la caché del navegador) ----
+  const VERSION = "2026-12-09b";   // cambiar a la vez que version.txt en cada actualización
+  fetch("version.txt?t=" + Date.now(), { cache: "no-store" })
+    .then(r => r.ok ? r.text() : "")
+    .then(v => {
+      v = v.trim();
+      const q = new URLSearchParams(location.search);
+      if (v && v !== VERSION && q.get("v") !== v) {
+        q.set("v", v);
+        location.replace(location.pathname + "?" + q.toString());
+      }
+    })
+    .catch(() => {});
+
   pintarDeudas();
   cargar();
 </script>
