@@ -87,9 +87,14 @@
   .parejas { margin-top: 26px; }
   .deudas { margin-top: 26px; }
   .deudas h2 { margin: 0 0 12px; font-size: 1.2rem; color: var(--rojo); }
-  .lista-deudas { display: flex; flex-wrap: wrap; gap: 10px; }
+  .lista-deudas { display: flex; flex-direction: column; gap: 10px; }
+  .deudas .bote {
+    margin: -4px 0 14px; padding: 10px 14px; border-radius: 10px;
+    background: #fff4d6; border: 1px solid var(--oro); color: var(--texto);
+  }
+  .deudas .bote b { color: var(--rojo); }
   .deudor {
-    flex: 1 1 200px; background: var(--tarjeta); border: 1px solid var(--linea);
+    width: 100%; background: var(--tarjeta); border: 1px solid var(--linea);
     border-top: 5px solid var(--rojo); border-radius: 10px; padding: 12px 14px;
     box-shadow: 0 2px 6px rgba(0,0,0,.06);
   }
@@ -178,6 +183,7 @@
 
   <section class="deudas">
     <h2>💸 Deudas por saldar</h2>
+    <div class="bote">🎟️ Jugamos <b>60 € cada uno</b> en total: <b>10 €</b> de cada número que aparece en la primera tabla.</div>
     <div class="lista-deudas" id="deudas"></div>
   </section>
 
@@ -191,7 +197,7 @@
 
 <script>
   // ---- Sitios donde compramos (editar aquí para añadir o quitar) ----
-  const SITIOS = ["Wells Cantina", "Wells Félix", "Cipressi", "Pradal", "Madruga", "Wells Félix II"];
+  const SITIOS = ["Wells Cantina", "Wells Félix I", "Wells Félix II", "Cipressi", "Pradal", "Madruga"];
   // ---- Quién guarda los décimos de cada sitio ----
   const DEPOSITARIOS = ["Alberto", "Berna", "Joshep", "Nacho", "Ramón", "Richi", "Canario", "Fer", "Plucas", "Edu", "Guille"];
 
