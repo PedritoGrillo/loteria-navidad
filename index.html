@@ -242,7 +242,7 @@
   ];
 
   // ---- Quién ya ha saldado sus deudas (les sale el sello PAGADO) ----
-  const PAGADOS = ["Alberto", "Edu", "Guille"];
+  const PAGADOS = ["Alberto", "Edu", "Guille", "Pablo Lucas"];
 
   // Los datos viven en datos.json dentro del repositorio. Solo quien tenga permiso
   // de escritura en el repo (el dueño) puede cambiarlos.
@@ -404,7 +404,7 @@
   }
 
   // ---- Si hay una versión más nueva de la página, recarga sola (evita la caché del navegador) ----
-  const VERSION = "2026-12-09c";   // cambiar a la vez que version.txt en cada actualización
+  const VERSION = "2026-12-09d";   // cambiar a la vez que version.txt en cada actualización
   fetch("version.txt?t=" + Date.now(), { cache: "no-store" })
     .then(r => r.ok ? r.text() : "")
     .then(v => {
